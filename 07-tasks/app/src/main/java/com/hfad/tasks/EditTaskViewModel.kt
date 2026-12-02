@@ -14,15 +14,19 @@ class EditTaskViewModel(taskId: Long, val dao: TaskDao): ViewModel() {
 
     fun updateTask() {
         viewModelScope.launch {
-            dao.update(task.value!!)
-            _navigateToList.value = true
+            task.value?.let {
+                dao.update(it)
+                _navigateToList.value = true
+            }
         }
     }
 
     fun deleteTask() {
         viewModelScope.launch {
-            dao.delete(task.value!!)
-            _navigateToList.value = true
+            task.value?.let {
+                dao.delete(it)
+                _navigateToList.value = true
+            }
         }
     }
 
