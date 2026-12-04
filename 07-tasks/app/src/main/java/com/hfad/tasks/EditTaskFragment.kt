@@ -31,8 +31,9 @@ class EditTaskFragment : Fragment() {
         val taskId = EditTaskFragmentArgs.fromBundle(requireArguments()).taskId
 
         val application = requireNotNull(this.activity).application
-        val dao = TaskDatabase.getInstance(application).taskDao
-        val viewModelFactory = EditTaskViewModelFactory(taskId, dao)
+        val database = TaskDatabase.getInstance(application)
+        val repository = TaskRepository.getInstance(database)
+        val viewModelFactory = EditTaskViewModelFactory(taskId, repository)
         val viewModel = ViewModelProvider(this, viewModelFactory).get(EditTaskViewModel::class.java)
 
         binding.viewModel = viewModel

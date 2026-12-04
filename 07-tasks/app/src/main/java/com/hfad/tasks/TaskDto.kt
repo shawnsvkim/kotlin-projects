@@ -5,6 +5,14 @@ data class TaskDto(
     val taskName: String = "",
     val taskDone: Boolean = false
 ) {
+    fun toTask(): Task {
+        val task = Task()
+        task.taskId = this.taskId
+        task.taskName = this.taskName
+        task.taskDone = this.taskDone
+        return task
+    }
+
     companion object {
         fun fromTask(task: Task): TaskDto {
             return TaskDto(

@@ -11,6 +11,14 @@ class TasksViewModel(val dao: TaskDao) : ViewModel() {
     var newTaskName = ""
 
     val tasks = dao.getAll()
+
+    init {
+        viewModelScope.launch {
+            if (dao is TaskRepository) {
+                dao.fetchFromRemote()
+            }
+        }
+    }
     /*val tasksString = Transformations.map(tasks) {
         tasks -> formatTasks(tasks)
     }*/

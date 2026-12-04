@@ -21,8 +21,9 @@ class TasksFragment : Fragment() {
         _binding = FragmentTasksBinding.inflate(inflater, container, false)
         val view = binding.root
         val application = requireNotNull(this.activity).application
-        val dao = TaskDatabase.getInstance(application).taskDao
-        val viewModelFactory = TasksViewModelFactory(dao)
+        val database = TaskDatabase.getInstance(application)
+        val repository = TaskRepository.getInstance(database)
+        val viewModelFactory = TasksViewModelFactory(repository)
         val viewModel = ViewModelProvider(
             this, viewModelFactory).get(TasksViewModel::class.java)
         binding.viewModel = viewModel

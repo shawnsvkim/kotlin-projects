@@ -18,13 +18,14 @@
             android:layout_height="wrap_content"
             android:textSize="16sp"
             android:inputType="text"
-            android:text="@={viewModel.task.taskName}" />
+            android:text="@={viewModel.taskName}" />
         <CheckBox
             android:id="@+id/task_done"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="16sp"
-            android:checked="@={viewModel.task.taskDone}" />
+            android:text="Done?"
+            android:checked="@={viewModel.taskDone}" />
         <Button
             android:id="@+id/update_button"
             android:layout_width="wrap_content"
